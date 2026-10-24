@@ -43,7 +43,12 @@ class ArticleDaoMock implements ArticleDao {
         return [];
     }
 
-    public function searchArticles(string $keyword, ?int $termId): array {
+    public function getRandomArticles(?int $exclude, bool $published, int $numberOfResults, ?array $terms): array {
+        // TODO: Implement getRandomArticles() method.
+        return [];
+    }
+
+    public function searchArticles(string $keyword, ?int $termId = null): array {
         // TODO: Implement searchArticles() method.
         return [];
     }
