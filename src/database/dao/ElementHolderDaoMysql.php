@@ -38,7 +38,7 @@ class ElementHolderDaoMysql implements ElementHolderDao {
     public function persist(ElementHolder $elementHolder): void {
         $query = "INSERT INTO element_holders (template_id, name, title, published, scope_id, created_at, created_by, type) VALUES
                       (NULL, '" . $elementHolder->getName() . "', '" . $elementHolder->getTitle() . "', 0," . $elementHolder->getScopeId() . ", now(), " . $this->authorizationDao->getUserById($elementHolder->getCreatedById())->getId() . "
-                      , '" . $elementHolder->getType() . "')";
+                      , '" . $elementHolder->getType()->value . "')";
         $this->mysqlConnector->executeQuery($query);
         $elementHolder->setId($this->mysqlConnector->getInsertId());
     }

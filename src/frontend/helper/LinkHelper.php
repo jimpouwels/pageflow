@@ -113,36 +113,6 @@ class LinkHelper
         return $baseUrl;
     }
 
-    public function createUrlFromLink(Link $link): ?string {
-        if (!$link->getTargetElementHolderId()) {
-            return $link->getTargetAddress() ?: null;
-        }
-        
-        $targetElementHolder = $link->getTargetElementHolder();
-        switch ($targetElementHolder->getType()) {
-            case Page::ElementHolderType:
-                $targetPage = $this->pageService->getPageById($targetElementHolder->getId());
-                if (!$targetPage?->isPublished()) {
-                    return null;
-                }
-                return $this->createPageUrl($targetPage);
-            case Article::ElementHolderType:
-                $targetArticle = $this->articleService->getArticle($targetElementHolder->getId());
-                if (!$targetArticle?->isPublished()) {
-                    return null;
-                }
-                $url = $this->createArticleUrl($targetArticle);
-                break;
-            default:
-                return null;
-        }
-        
-        if (FrontendHelper::isPreviewMode() && $link->getTargetElementHolderId()) {
-            $url = FrontendHelper::asPreviewUrl($url);
-        }
-        return $url;
-    }
-    
     public function processRichTextLinks(string $html): string {
         return preg_replace_callback('/<a\s+([^>]*)>(.*?)<\/a>/is', function($matches) {
             $dataAttrs = $matches[1];
@@ -166,7 +136,7 @@ class LinkHelper
                 }
             } elseif ($linkType === 'article' && $linkId) {
                 $article = $this->articleService->getArticle($linkId);
-                if (!$article || !$article->isPublished()) {
+                if (!$article || (!$article->isPublished() && !FrontendHelper::isPreviewMode())) {
                     return $linkText;
                 } else {
                     $href = $this->createArticleUrl($article);
