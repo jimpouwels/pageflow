@@ -20,7 +20,7 @@ class SitemapVisual extends FrontendVisual {
         $this->articleDao = ArticleDaoMysql::getInstance();
     }
 
-    public function getTemplateFilename(): string {
+    public function getTemplateFilename(): ?string {
         return CMS_ROOT . "/frontend/templates/sitemap.tpl";
     }
 

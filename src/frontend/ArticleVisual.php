@@ -4,8 +4,6 @@ namespace Pageflow\Core\frontend;
 
 use Pageflow\Core\database\dao\ImageDao;
 use Pageflow\Core\database\dao\ImageDaoMysql;
-use Pageflow\Core\modules\templates\dao\TemplateDao;
-use Pageflow\Core\modules\templates\dao\TemplateDaoMysql;
 use Pageflow\Core\database\dao\WebformDao;
 use Pageflow\Core\database\dao\WebformDaoMysql;
 use Pageflow\Core\modules\articles\model\Article;
@@ -26,10 +24,6 @@ class ArticleVisual extends FrontendVisual {
         $this->webformDao = WebformDaoMysql::getInstance();
         $this->articleService = ArticleInteractor::getInstance();
         $this->imageDao = ImageDaoMysql::getInstance();
-    }
-
-    public function getTemplateFilename(): string {
-        return $this->getTemplateFilenameForPresentable();
     }
 
     public function loadVisual(?array &$data): void {

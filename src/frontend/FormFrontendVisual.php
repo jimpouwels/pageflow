@@ -22,7 +22,7 @@ class FormFrontendVisual extends FrontendVisual {
         $this->webformItemFactory = WebformItemFactory::getInstance();
     }
 
-    public function getTemplateFilename(): string {
+    public function getTemplateFilename(): ?string {
         return CMS_ROOT . "/frontend/templates/sa-form.tpl";
     }
 
@@ -45,7 +45,7 @@ class FormFrontendVisual extends FrontendVisual {
             $webformChildData->assign('is_submitted', true);
             $webformChildData->assign('has_captcha_error', FormStatus::getError($this->webform->getId(), "captcha"));
         }
-        $this->assign('form_html', $this->getTemplateEngine()->fetch($this->getFrontendTemplateDir() . "/" . $this->getTemplateService()->getTemplateForPresentable($this->webform)->getFileName(), $webformChildData));
+        $this->assign('form_html', $this->renderPresentableTemplate($webformChildData));
         FormStatus::clearErrors($this->webform->getId());
     }
 

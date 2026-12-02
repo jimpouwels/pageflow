@@ -13,10 +13,5 @@ class FormButtonVisual extends FormItemVisual {
         parent::__construct($page, $article, $webform, $webformItem);
     }
 
-    public function getFormItemTemplateFilename(): string {
-        return $this->getTemplateFilenameForPresentable();
-    }
-
     public function loadFormItem(): void {}
-
 }

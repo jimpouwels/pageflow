@@ -21,7 +21,7 @@ abstract class FormItemVisual extends FrontendVisual {
         $this->webformItem = $webformItem;
     }
 
-    public function getTemplateFilename(): string {
+    public function getTemplateFilename(): ?string {
         return CMS_ROOT . "/frontend/templates/form-item.tpl";
     }
 
@@ -32,7 +32,11 @@ abstract class FormItemVisual extends FrontendVisual {
         $this->assign('has_error', FormStatus::getError($this->webform->getId(), $this->getFormItem()->getName()) != null);
 
         $this->loadFormItem();
-        $this->assign('form_item_html', $this->fetch($this->getFormItemTemplateFilename()));
+        $this->assign('form_item_html', $this->renderFormItemHtml());
+    }
+
+    protected function renderFormItemHtml(): string {
+        return $this->renderPresentableTemplate();
     }
 
     protected function getFormItem(): WebformItem {
@@ -44,8 +48,6 @@ abstract class FormItemVisual extends FrontendVisual {
     }
 
     abstract function loadFormItem(): void;
-
-    abstract function getFormItemTemplateFilename(): string;
 
     public function getPresentable(): ?Presentable {
         return $this->webformItem;

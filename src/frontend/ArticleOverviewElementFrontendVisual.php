@@ -76,18 +76,16 @@ class ArticleOverviewElementFrontendVisual extends ElementFrontendVisual {
     }
 
     private function getImageData(?Image $image): ?array {
-        $imageData = array();
-        if ($image) {
-            $imageData["title"] = $image->getTitle();
-            $imageData["alt_text"] = $image->getAltText();
-            $imageData["location"] = $image->getLocation();
-            $imageData["url"] = $this->getLinkHelper()->createImageUrl($image);
-            $imageData["url_mobile"] = $this->getLinkHelper()->createMobileImageUrl($image);
+        if (!$image) {
+            return null;
         }
+        $imageData = array();
+        $imageData["title"] = $image->getTitle();
+        $imageData["alt_text"] = $image->getAltText();
+        $imageData["location"] = $image->getLocation();
+        $imageData["url"] = $this->getLinkHelper()->createImageUrl($image);
+        $imageData["url_mobile"] = $this->getLinkHelper()->createMobileImageUrl($image);
         return $imageData;
     }
 
-    private function isPublished(Article $article): bool {
-        return $article->isPublished() && strtotime($article->getPublicationDate()) < strtotime('now');
-    }
 }

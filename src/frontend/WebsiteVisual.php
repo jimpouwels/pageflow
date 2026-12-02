@@ -21,7 +21,7 @@ class WebsiteVisual extends FrontendVisual {
         $this->settingsDao = SettingsDaoMysql::getInstance();
     }
 
-    public function getTemplateFilename(): string {
+    public function getTemplateFilename(): ?string {
         return CMS_ROOT . "/frontend/templates/website.tpl";
     }
 

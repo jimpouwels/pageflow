@@ -16,10 +16,6 @@ class BlockVisual extends FrontendVisual {
         $this->block = $block;
     }
 
-    public function getTemplateFilename(): string {
-        return $this->getTemplateFilenameForPresentable();
-    }
-
     public function loadVisual(?array &$data): void {
         $data['id'] = $this->block->getId();
         $data['title'] =$this->block->getTitle();

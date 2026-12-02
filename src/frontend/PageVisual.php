@@ -25,10 +25,6 @@ class PageVisual extends FrontendVisual {
         $this->articleDao = ArticleDaoMysql::getInstance();
     }
 
-    public function getTemplateFilename(): string {
-        return $this->getTemplateFilenameForPresentable();
-    }
-
     public function loadVisual(?array &$data): void {
         $this->assignGlobal("page", $this->getPageContentAndMetaData($this->getPage()));
         $this->assign("crumb_path", $this->renderCrumbPath());

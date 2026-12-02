@@ -11,7 +11,7 @@ class RobotsVisual extends FrontendVisual {
         parent::__construct(null, null);
     }
 
-    public function getTemplateFilename(): string {
+    public function getTemplateFilename(): ?string {
         return CMS_ROOT . "/frontend/templates/robots.tpl";
     }
 

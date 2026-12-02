@@ -13,10 +13,5 @@ class FormTextAreaVisual extends FormFieldVisual {
         parent::__construct($page, $article, $webform, $webformField);
     }
 
-    public function getFormFieldTemplateFilename(): string {
-        return $this->getTemplateFilenameForPresentable();
-    }
-
     public function loadFormField(): void {}
-
 }

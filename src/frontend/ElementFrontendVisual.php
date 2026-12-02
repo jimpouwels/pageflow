@@ -22,10 +22,6 @@ abstract class ElementFrontendVisual extends FrontendVisual {
         return CMS_ROOT . "/frontend/templates/element.tpl";
     }
 
-    public function getElementTemplateFilename(): string {
-        return $this->getTemplateFilenameForPresentable();
-    }
-
     abstract function loadElement(array &$data): void;
 
     public function loadVisual(array &$data): void {
@@ -38,11 +34,7 @@ abstract class ElementFrontendVisual extends FrontendVisual {
                 $this->assign($key, $value);
             }
         }
-        $this->assign("element_html", "");
-        $elementTemplate = $this->getTemplateService()->getTemplateForPresentable($this->getElement());
-        if ($elementTemplate) {
-            $this->assign("element_html", $this->fetch($this->getFrontendTemplateDir() . "/" . $elementTemplate->getFileName()));
-        }
+        $this->assign("element_html", $this->renderPresentableTemplate());
     }
 
     public function getPresentable(): ?Presentable {

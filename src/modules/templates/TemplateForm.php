@@ -80,7 +80,7 @@ class TemplateForm extends Form {
 
     private function parseVarDefs(): array {
         $parsedVarDefs = array();
-        $code = $this->template->getTemplateFileCode();
+        $code = trim($this->template->getCode() ?? '') !== '' ? $this->template->getCode() : $this->template->getTemplateFileCode();
         $matches = null;
         preg_match_all('/\$var\.(.*?)[\ })|]/', $code, $matches);
 

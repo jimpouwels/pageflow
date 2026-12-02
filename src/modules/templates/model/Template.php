@@ -37,7 +37,7 @@ class Template extends Entity {
         $this->templateVarDefs = $templateVarDefs;
     }
 
-    public function getCode(): string {
+    public function getCode(): ?string {
         return $this->code;
     }
 

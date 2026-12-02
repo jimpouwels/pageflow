@@ -13,6 +13,7 @@ use Pageflow\Core\modules\blocks\model\Block;
 use Pageflow\Core\modules\pages\model\Page;
 use Pageflow\Core\modules\templates\model\Presentable;
 use Pageflow\Core\modules\templates\model\TemplateVar;
+use Pageflow\Core\modules\templates\model\TemplateVariant;
 use Pageflow\Core\modules\templates\service\TemplateInteractor;
 use Pageflow\Core\modules\templates\service\TemplateService;
 use Pageflow\Core\frontend\helper\FontStyleHelper;
@@ -47,7 +48,15 @@ abstract class FrontendVisual {
 
     public function render(array &$parentData = array()): string {
         $this->load($parentData);
-        $html = $this->templateEngine->fetch($this->getTemplateFilename(), $this->templateData);
+        
+        $templateFilename = $this->getTemplateFilename();
+        if ($templateFilename) {
+            // Base template wraps everything - this is the outer template
+            $html = $this->templateEngine->fetch($templateFilename, $this->templateData);
+        } else {
+            $html = $this->renderPresentableTemplate();
+        }
+
         return $this->replaceTemplateIncludes($html);
     }
 
@@ -82,10 +91,35 @@ abstract class FrontendVisual {
 
     abstract function getPresentable(): ?Presentable;
 
-    abstract function getTemplateFilename(): string;
+    protected function getTemplateVariant(): ?TemplateVariant {
+        $presentable = $this->getPresentable();
+        if (!$presentable) {
+            return null;
+        }
+        $templateId = $presentable->getTemplateId();
+        if (!$templateId) {
+            return null;
+        }
+        return $this->getTemplateService()->getTemplateVariant($templateId);
+    }
 
-    protected function getTemplateFilenameForPresentable(): string {
-        return $this->getFrontendTemplateDir() . "/" . $this->getTemplateService()->getTemplateForPresentable($this->getPresentable())->getFileName();
+    protected function getTemplateFilename(): ?string {
+        return null;
+    }
+
+    protected function renderPresentableTemplate(?TemplateData $templateData = null): string {
+        $templateVariant = $this->getTemplateVariant();
+        $template = $templateVariant ? $this->templateService->getTemplateForTemplateVariant($templateVariant) : null;
+        if (!$template) {
+            return '';
+        }
+        if (trim($template->getCode() ?? '') !== '') {
+            return $this->fetchCode($template->getCode(), $templateData);
+        }
+        if ($template->getFileName()) {
+            return $this->fetch($this->getFrontendTemplateDir() . "/" . $template->getFileName(), $templateData);
+        }
+        return '';
     }
 
     protected function getFrontendTemplateDir(): string {

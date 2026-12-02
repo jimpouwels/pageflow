@@ -15,10 +15,6 @@ abstract class FormFieldVisual extends FormItemVisual {
         parent::__construct($page, $article, $webform, $webformField);
     }
 
-    public function getFormItemTemplateFilename(): string {
-        return CMS_ROOT . "/frontend/templates/form-field.tpl";
-    }
-
     public function loadFormItem(): void {
         $mandatory = false;
         if ($this->getFormItem() instanceof WebformField) {
@@ -28,10 +24,13 @@ abstract class FormFieldVisual extends FormItemVisual {
         $this->assign('mandatory', $mandatory);
 
         $this->loadFormField();
-        $this->assign('form_field_html', $this->fetch($this->getFormFieldTemplateFilename()));
+        $this->assign('form_field_html', $this->renderPresentableTemplate());
+    }
+
+    // The field's own template is wrapped by form-field.tpl, which in turn is wrapped by form-item.tpl
+    protected function renderFormItemHtml(): string {
+        return $this->fetch(CMS_ROOT . "/frontend/templates/form-field.tpl");
     }
 
     abstract function loadFormField(): void;
-
-    abstract function getFormFieldTemplateFilename(): string;
 }
