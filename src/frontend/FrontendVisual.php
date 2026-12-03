@@ -6,6 +6,7 @@ use Pageflow\Core\core\model\ElementHolder;
 use Pageflow\Core\database\dao\ElementDao;
 use Pageflow\Core\database\dao\ElementDaoMysql;
 use Pageflow\Core\frontend\helper\LinkHelper;
+use Pageflow\Core\frontend\helper\PartialCollection;
 use Pageflow\Core\modules\articles\model\Article;
 use Pageflow\Core\modules\articles\service\ArticleInteractor;
 use Pageflow\Core\modules\articles\service\ArticleService;
@@ -20,7 +21,6 @@ use Pageflow\Core\frontend\helper\FontStyleHelper;
 use Pageflow\Core\utilities\Arrays;
 use Pageflow\Core\view\TemplateData;
 use Pageflow\Core\view\TemplateEngine;
-use const Pageflow\Core\FRONTEND_TEMPLATE_DIR;
 
 abstract class FrontendVisual {
 
@@ -42,6 +42,7 @@ abstract class FrontendVisual {
         $this->templateEngine = TemplateEngine::getInstance();
         $this->templateData = $this->createChildData();
         $this->templateService = TemplateInteractor::getInstance();
+        $this->templateData->assign('partial', new PartialCollection($this->templateService, fn(string $code) => $this->fetchCode($code)));
         $this->elementDao = ElementDaoMysql::getInstance();
         $this->articleService = ArticleInteractor::getInstance();
     }
@@ -57,7 +58,7 @@ abstract class FrontendVisual {
             $html = $this->renderPresentableTemplate();
         }
 
-        return $this->replaceTemplateIncludes($html);
+        return $html;
     }
 
     public function load(array &$parentData): void {
@@ -113,17 +114,10 @@ abstract class FrontendVisual {
         if (!$template) {
             return '';
         }
-        if (trim($template->getCode() ?? '') !== '') {
-            return $this->fetchCode($template->getCode(), $templateData);
+        if (trim($template->getCode() ?? '') === '') {
+            return '';
         }
-        if ($template->getFileName()) {
-            return $this->fetch($this->getFrontendTemplateDir() . "/" . $template->getFileName(), $templateData);
-        }
-        return '';
-    }
-
-    protected function getFrontendTemplateDir(): string {
-        return FRONTEND_TEMPLATE_DIR;
+        return $this->fetchCode($template->getCode(), $templateData);
     }
 
     protected function getTemplateService(): TemplateService {
@@ -189,7 +183,6 @@ abstract class FrontendVisual {
             // Regular element
             $elementData = array();
             $elementData["type"] = $elementType;
-            // $elementData["template"] = $this->getTemplateService()->getTemplateV($element->getTemplateVariant())->getFileName();
             if ($this->getTemplateService()->getTemplateVariant($element->getTemplateId())) {
                 $elementVisual = $element->getFrontendVisual($this->getPage(), $this->getArticle(), $this->getBlock());
                 $elementData["to_string"] = $elementVisual->render($elementData);
@@ -289,22 +282,6 @@ abstract class FrontendVisual {
         $anchorValue = str_replace(" ", "-", $anchorValue);
         $anchorValue = str_replace("--", "-", $anchorValue);
         return urlencode($anchorValue);
-    }
-
-    private function replaceTemplateIncludes(string $html): string {
-        $matches = null;
-        preg_match_all('/<include template="(.*)".*\/>/', $html, $matches);
-        for ($i = 0; $i < count($matches[1]); $i++) {
-            $templateFile = $matches[1][$i];
-            $templateContents = file_get_contents(FRONTEND_TEMPLATE_DIR . "/" . $templateFile);
-            if (str_ends_with($templateFile, '.js')) {
-                $templateContents = '{literal}' . $templateContents . '{/literal}';
-            }
-            $includeHtml = $this->templateEngine->fetch('string:' . $templateContents, $this->templateData);
-            $html = str_replace($matches[0][$i], $includeHtml, $html);
-            $html = $this->replaceTemplateIncludes($html);
-        }
-        return $html;
     }
 
     private function getDefaultValueFor(TemplateVar $templateVar, array $templateVarDefs): string {

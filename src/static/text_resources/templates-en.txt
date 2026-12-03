@@ -19,12 +19,10 @@ template_list_title: Template files
 template_editor_panel_title: Edit template file
 template_var_migration_panel_title: Migrate template variables
 template_editor_name_field: Name
-template_editor_filename_field: Filename
 template_editor_variables: Default values of variables
 template_var_editor_panel_title: Edit template variables
 templates_no_migration_required: No new variables found, no migration needed
 templates.code_editor.panel_title: Edit code
-templates.code_viewer.panel_title: Code from file
 
 # MESSAGES
 message_template_successfully_deleted: Template file deleted
@@ -35,3 +33,17 @@ templates_alert_save_error: Error: Cannot save template
 templates_alert_no_templates_selected: No templates selected
 templates_confirm_delete_template_variants: Are you sure you want to delete the selected template variants?
 templates_confirm_delete_template: Are you sure you want to delete the selected template?
+
+# PARTIALS
+templates_tab_menu_partials: Partials
+partials_list_title: Partials
+partial_editor_panel_title: Edit partial
+partial_editor_name_field: Name
+partial_editor_identifier_field: Identifier (use as $partial.identifier)
+partials_new_name: New partial
+partials_error_identifier_in_use: This identifier is already in use
+partials_error_identifier_reserved: This identifier is reserved
+message_partial_successfully_saved: Partial saved
+message_partial_not_saved: Partial not saved, please fix the errors
+message_partial_successfully_deleted: Partial deleted
+partials_confirm_delete: Are you sure you want to delete this partial?

@@ -3,8 +3,11 @@
 namespace Pageflow\Core\modules\templates\service;
 
 
+use Pageflow\Core\modules\templates\dao\PartialDao;
+use Pageflow\Core\modules\templates\dao\PartialDaoMysql;
 use Pageflow\Core\modules\templates\dao\TemplateDao;
 use Pageflow\Core\modules\templates\dao\TemplateDaoMysql;
+use Pageflow\Core\modules\templates\model\Partial;
 use Pageflow\Core\modules\templates\model\TemplateVariant;
 use Pageflow\Core\modules\templates\model\Template;
 use Pageflow\Core\modules\templates\model\Scope;
@@ -18,9 +21,11 @@ class TemplateInteractor implements TemplateService {
     private static ?TemplateInteractor $instance = null;
 
     private TemplateDao $templateDao;
+    private PartialDao $partialDao;
 
     private function __construct() {
         $this->templateDao = TemplateDaoMysql::getInstance();
+        $this->partialDao = PartialDaoMysql::getInstance();
     }
 
     public static function getInstance(): TemplateInteractor {
@@ -77,5 +82,9 @@ class TemplateInteractor implements TemplateService {
 
     public function getUnassignedTemplateVariants(): array {
         return $this->templateDao->getUnassignedTemplateVariants();
+    }
+
+    public function getPartialByIdentifier(string $identifier): ?Partial {
+        return $this->partialDao->getPartialByIdentifier($identifier);
     }
 }

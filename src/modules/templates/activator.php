@@ -5,6 +5,7 @@ namespace Pageflow\Core\modules\templates;
 use Pageflow\Core\core\model\Module;
 use Pageflow\Core\modules\templates\model\Scope;
 use Pageflow\Core\modules\templates\model\TemplateVariant;
+use Pageflow\Core\modules\templates\visuals\partials\PartialsTab;
 use Pageflow\Core\modules\templates\visuals\template_variants\TemplateVariantEditorTab;
 use Pageflow\Core\modules\templates\visuals\templates\TemplatesTab;
 use Pageflow\Core\view\views\ActionButtonAdd;
@@ -17,18 +18,21 @@ use Pageflow\Core\view\views\TabMenu;
 class TemplateModuleVisual extends ModuleVisual {
     private static int $TEMPLATES_VARIANTS_TAB = 0;
     private static int $TEMPLATE_TAB = 1;
+    private static int $PARTIALS_TAB = 2;
 
     private ?TemplateVariant $currentTemplateVariant;
     private ?Scope $currentScope;
     private Module $module;
     private TemplateEditorRequestHandler $templateEditorRequestHandler;
     private TemplateRequestHandler $templateRequestHandler;
+    private PartialRequestHandler $partialRequestHandler;
 
     public function __construct(Module $module) {
         parent::__construct($module);
         $this->module = $module;
         $this->templateEditorRequestHandler = new TemplateEditorRequestHandler();
         $this->templateRequestHandler = new TemplateRequestHandler();
+        $this->partialRequestHandler = new PartialRequestHandler();
     }
 
     public function getTemplateFilename(): string {
@@ -38,6 +42,8 @@ class TemplateModuleVisual extends ModuleVisual {
     public function load(): void {
         if ($this->getCurrentTabId() == self::$TEMPLATES_VARIANTS_TAB) {
             $content = new TemplateVariantEditorTab($this->currentTemplateVariant, $this->currentScope, $this->templateEditorRequestHandler->getShowUnassigned());
+        } else if ($this->getCurrentTabId() == self::$PARTIALS_TAB) {
+            $content = new PartialsTab($this->partialRequestHandler);
         } else {
             $content = new TemplatesTab($this->templateRequestHandler);
         }
@@ -63,6 +69,14 @@ class TemplateModuleVisual extends ModuleVisual {
                 $actionButtons[] = new ActionButtonReload('reload_template');
                 $actionButtons[] = new ActionButtonDelete('delete_template');
             }
+        } else if ($this->getCurrentTabId() == self::$PARTIALS_TAB) {
+            if ($this->partialRequestHandler->getCurrentPartial()) {
+                $actionButtons[] = new ActionButtonSave('update_partial');
+            }
+            $actionButtons[] = new ActionButtonAdd('add_partial');
+            if ($this->partialRequestHandler->getCurrentPartial()) {
+                $actionButtons[] = new ActionButtonDelete('delete_partial');
+            }
         }
         return $actionButtons;
     }
@@ -83,6 +97,7 @@ class TemplateModuleVisual extends ModuleVisual {
         $requestHandlers = array();
         $requestHandlers[] = $this->templateEditorRequestHandler;
         $requestHandlers[] = $this->templateRequestHandler;
+        $requestHandlers[] = $this->partialRequestHandler;
         return $requestHandlers;
     }
 
@@ -98,6 +113,7 @@ class TemplateModuleVisual extends ModuleVisual {
     public function loadTabMenu(TabMenu $tabMenu): int {
         $tabMenu->addItem("templates_tab_menu_template_variants", self::$TEMPLATES_VARIANTS_TAB);
         $tabMenu->addItem("templates_tab_menu_templates", self::$TEMPLATE_TAB);
+        $tabMenu->addItem("templates_tab_menu_partials", self::$PARTIALS_TAB);
         return $this->getCurrentTabId();
     }
 }

@@ -367,6 +367,8 @@
             <query>CREATE TABLE html_elements_metadata (id int(10) unsigned NOT NULL AUTO_INCREMENT, markup LONGTEXT DEFAULT NULL, element_id int(10) unsigned NOT NULL, PRIMARY KEY (id), KEY html_elements_metadata_to_element (element_id), CONSTRAINT html_elements_metadata_to_element FOREIGN KEY (element_id) REFERENCES elements (id) ON DELETE CASCADE ON UPDATE CASCADE)</query>
             <query>INSERT INTO scopes (identifier) VALUES ('html_element')</query>
             <query>INSERT INTO element_types (classname, domain_object, scope_id, identifier, system_default) VALUES ('HtmlElement', 'HtmlElement.php', (SELECT id FROM scopes WHERE identifier = 'html_element'), 'html_element', 1)</query>
+            <query>CREATE TABLE partials (id int(10) unsigned NOT NULL AUTO_INCREMENT, name varchar(255) NOT NULL, identifier varchar(255) NOT NULL, code LONGTEXT DEFAULT NULL, PRIMARY KEY (id), UNIQUE KEY partials_identifier (identifier))</query>
+            <query>ALTER TABLE templates DROP COLUMN filename</query>
         </queries>
     </version>
 </versions>

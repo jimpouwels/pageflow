@@ -200,13 +200,12 @@ class TemplateDaoMysql implements TemplateDao {
     }
 
     public function updateTemplate(Template $template): void {
-        $statement = $this->mysqlConnector->prepareStatement("UPDATE templates SET `name` = ?, `code` = ?, `filename` = ?, `scope_id` = ? WHERE id = ?");
+        $statement = $this->mysqlConnector->prepareStatement("UPDATE templates SET `name` = ?, `code` = ?, `scope_id` = ? WHERE id = ?");
         $id = $template->getId();
         $name = $template->getName();
         $code = $template->getCode();
-        $filename = $template->getFileName();
         $scopeId = $template->getScopeId();
-        $statement->bind_param("sssii", $name, $code, $filename, $scopeId, $id);
+        $statement->bind_param("ssii", $name, $code, $scopeId, $id);
         $this->mysqlConnector->executeStatement($statement);
     }
 

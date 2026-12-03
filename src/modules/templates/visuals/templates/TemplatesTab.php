@@ -40,15 +40,7 @@ class TemplatesTab extends Visual {
         }
         $this->assign("template_var_migration", $varMigrationHtml);
 
-        $codeViewerHtml = "";
-        $codeEditorHtml = "";
-        if ($this->currentTemplate) {
-            $codeViewerHtml = $this->renderTemplateCodeViewer();
-            $codeEditorHtml = $this->renderTemplateCodeEditor();
-        }
-        
-        $this->assign("template_code_editor", $codeEditorHtml);
-        $this->assign("template_code_viewer", $codeViewerHtml);
+        $this->assign("template_code_editor", $this->currentTemplate ? $this->renderTemplateCodeEditor() : "");
     }
 
     private function getCurrentTemplateId(): string {
@@ -57,10 +49,6 @@ class TemplatesTab extends Visual {
             $id = $this->currentTemplate->getId();
         }
         return $id;
-    }
-
-    private function renderTemplateCodeViewer(): string {
-        return (new TemplateCodeViewer($this->currentTemplate))->render();
     }
 
     private function renderTemplateCodeEditor(): string {

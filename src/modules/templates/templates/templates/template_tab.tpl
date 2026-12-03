@@ -8,6 +8,5 @@
         {$template_editor}
         {$template_var_migration}
         {$template_code_editor}
-        {$template_code_viewer}
     </div>
 </form>

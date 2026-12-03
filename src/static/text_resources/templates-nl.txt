@@ -19,12 +19,10 @@ templates_list_title: Template bestanden
 template_editor_panel_title: Template bestand bewerken
 template_var_migration_panel_title: Migreren van template variabelen
 template_editor_name_field: Naam
-template_editor_filename_field: Bestandsnaam
 template_editor_variables: Standaardwaarden van variabelen
 template_var_editor_panel_title: Bewerk template variabelen
 templates_no_migration_required: Geen nieuwe variabelen gevonden, migratie niet nodig
 templates.code_editor.panel_title: Pas code aan
-templates.code_viewer.panel_title: Code uit templatebestand
 
 # MESSAGES
 message_template_successfully_deleted: Template bestand verwijderd
@@ -35,3 +33,17 @@ templates_alert_save_error: Fout: Kan template niet opslaan
 templates_alert_no_templates_selected: U heeft geen templates geselecteerd
 templates_confirm_delete_template_variants: Weet u zeker dat u de geselecteerde template varianten wilt verwijderen?
 templates_confirm_delete_template: Weet u zeker dat u de geselecteerde template bestand wilt verwijderen?
+
+# PARTIALS
+templates_tab_menu_partials: Partials
+partials_list_title: Partials
+partial_editor_panel_title: Partial bewerken
+partial_editor_name_field: Naam
+partial_editor_identifier_field: Identifier (te gebruiken als $partial.identifier)
+partials_new_name: Nieuwe partial
+partials_error_identifier_in_use: Deze identifier is al in gebruik
+partials_error_identifier_reserved: Deze identifier is gereserveerd
+message_partial_successfully_saved: Partial opgeslagen
+message_partial_not_saved: Partial niet opgeslagen, verwerk de fouten
+message_partial_successfully_deleted: Partial verwijderd
+partials_confirm_delete: Weet u zeker dat u deze partial wilt verwijderen?

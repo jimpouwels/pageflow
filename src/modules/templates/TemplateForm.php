@@ -30,7 +30,6 @@ class TemplateForm extends Form {
     public function loadFields(): void {
         $id = $this->template->getId();
         $this->template->setName($this->getMandatoryFieldValue("template_{$id}_name_field"));
-        $this->template->setFileName($this->getFieldValue("template_{$id}_filename_field"));
         $this->template->setCode($this->getFieldValue("template_{$id}_code_field"));
         $this->template->setScopeId($this->getNumber("template_{$id}_scope_field"));
 
@@ -80,7 +79,7 @@ class TemplateForm extends Form {
 
     private function parseVarDefs(): array {
         $parsedVarDefs = array();
-        $code = trim($this->template->getCode() ?? '') !== '' ? $this->template->getCode() : $this->template->getTemplateFileCode();
+        $code = $this->template->getCode();
         $matches = null;
         preg_match_all('/\$var\.(.*?)[\ })|]/', $code, $matches);
 

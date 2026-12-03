@@ -35,8 +35,6 @@ class TemplateEditor extends Panel {
 
         $nameField = new TextField("template_{$id}_name_field", $this->getTextResource("template_editor_name_field"), $this->currentTemplate->getName(), true, false, null);
         $data->assign("name_field", $nameField->render());
-        $filenameField = new TextField("template_{$id}_filename_field", $this->getTextResource("template_editor_filename_field"), $this->currentTemplate->getFileName(), false, false, null);
-        $data->assign("filename_field", $filenameField->render());
         $data->assign("scopes_field", $this->renderScopesField());
 
         $varDefFields = array();

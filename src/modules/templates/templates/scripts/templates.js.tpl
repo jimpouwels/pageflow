@@ -34,6 +34,22 @@ $(document).ready(function () {
         });
     });
 
+    $('#add_partial').on('click', function () {
+        submitTemplateForm('add_partial', 'partial_add_form');
+    });
+
+    $('#update_partial').on('click', function () {
+        submitTemplateForm('update_partial', 'partial_form');
+    });
+
+    $('#delete_partial').on('click', function () {
+        confirmDialog("{$text_resources.partials_confirm_delete|escape:'javascript'}").then(function(confirmed) {
+            if (confirmed) {
+                submitTemplateForm('delete_partial', 'partial_form');
+            }
+        });
+    });
+
     $('#update_template_variant').on('click', function () {
         submitTemplateForm('update_template_variant', 'template_variant_editor_form');
     });

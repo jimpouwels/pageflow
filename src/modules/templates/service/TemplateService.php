@@ -6,6 +6,7 @@ use Pageflow\Core\modules\templates\model\TemplateVariant;
 use Pageflow\Core\modules\templates\model\Template;
 use Pageflow\Core\modules\templates\model\TemplateVar;
 use Pageflow\Core\modules\templates\model\TemplateVarDef;
+use Pageflow\Core\modules\templates\model\Partial;
 use Pageflow\Core\modules\templates\model\Presentable;
 use Pageflow\Core\modules\templates\model\Scope;
 
@@ -29,4 +30,6 @@ interface TemplateService {
     public function getTemplateVariantsForScope(Scope $scope): array;
 
     public function getUnassignedTemplateVariants(): array;
+
+    public function getPartialByIdentifier(string $identifier): ?Partial;
 }
